@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WOWARE - Financial Information Consulting</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        :root {
+            --main-color: #0369A1;
+            --sub-color: #93C5FD;
+            --accent-color: #F59E0B;
+            --bg-color: #F8FAFC;
+            --title-color: #1E293B;
+            --text-color: #64748B;
+            --page-normal: #E2E8F0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--main-color);
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-item a {
+            text-decoration: none;
+            color: var(--main-color);
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item a:hover {
+            background-color: var(--sub-color);
+        }
+
+        .nav-item a.active {
+            font-weight: bold;
+            border-bottom: 3px solid var(--accent-color);
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--main-color);
+            cursor: pointer;
+        }
+
+        /* Section Common */
+        section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: none;
+        }
+
+        section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--title-color);
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .section-desc {
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+        }
+
+        /* Hero Section */
+        .hero {
+            width: 100%;
+            height: 70vh;
+            background: url('https://santosveraluciabaleeiro724-cmd.github.io/373-3/34.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(3, 105, 161, 0.65);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2.2rem;
+            background-color: var(--accent-color);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: background 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #e08e0a;
+        }
+
+        /* Image Row */
+        .image-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .about-text h3 {
+            color: var(--title-color);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--main-color);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .service-card h3 {
+            color: var(--title-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .contact-info h3 {
+            color: var(--title-color);
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .contact-info p {
+            margin-bottom: 0.8rem;
+            font-size: 1.05rem;
+        }
+
+        .contact-form {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--title-color);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 1px solid var(--page-normal);
+            border-radius: 4px;
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .success-msg {
+            margin-top: 1rem;
+            color: #10B981;
+            font-weight: 500;
+            display: none;
+        }
+
+        /* 新增子内容样式 */
+        .sub-content {
+            margin-top: 3rem;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .sub-content h3 {
+            color: var(--title-color);
+            font-size: 1.6rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .sub-content h3::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 24px;
+            background-color: var(--main-color);
+            border-radius: 2px;
+        }
+
+        .sub-content ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .sub-content li {
+            margin-bottom: 0.8rem;
+            line-height: 1.7;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--main-color);
+            color: #fff;
+            border-radius: 8px;
+        }
+
+        .stat-card h4 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .service-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .service-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+
+        .service-feature .icon {
+            width: 24px;
+            height: 24px;
+            background-color: var(--sub-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--main-color);
+            font-weight: bold;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+            margin-top: 0.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--main-color);
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* Responsive Mobile */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #fff;
+                flex-direction: column;
+                padding: 1rem 2rem;
+                gap: 1rem;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+                display: none;
+            }
+
+            .nav-menu.show {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero {
+                height: 50vh;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .image-row {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">WOWARE</a>
+            <div class="menu-toggle" id="menuToggle">☰</div>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item"><a href="#home" class="active" data-target="home">Home</a></li>
+                <li class="nav-item"><a href="#about" data-target="about">About Us</a></li>
+                <li class="nav-item"><a href="#services" data-target="services">Services</a></li>
+                <li class="nav-item"><a href="#contact" data-target="contact">Contact Us</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Professional Financial Information Consulting</h1>
+                <p>WOWARE provides reliable, comprehensive and professional financial consulting services for global clients.</p>
+                <a href="#contact" class="btn" data-target="contact">Get In Touch</a>
+            </div>
+        </div>
+
+        <h2 class="section-title">Our Business Overview</h2>
+        <p class="section-desc">We focus on financial information analysis, market research and customized consulting solutions to help you grasp market trends and make wise decisions.</p>
+
+        <div class="image-row">
+            <div class="image-card">
+                <img src="https://santosveraluciabaleeiro724-cmd.github.io/373-3/35.jpg" alt="Financial Consulting">
+            </div>
+            <div class="image-card">
+                <img src="https://santosveraluciabaleeiro724-cmd.github.io/373-3/36.jpg" alt="Market Analysis">
+            </div>
+            <div class="image-card">
+                <img src="https://santosveraluciabaleeiro724-cmd.github.io/373-3/37.jpg" alt="Team Cooperation">
+            </div>
+        </div>
+
+        <!-- 新增Home子内容 -->
+        <div class="sub-content">
+            <h3>Why Choose WOWARE?</h3>
+            <p>We stand out in the financial consulting industry with our unique advantages and professional capabilities:</p>
+            <ul>
+                <li>Over 15 years of professional financial consulting experience, serving more than 500+ global clients</li>
+                <li>Real-time data monitoring system, providing 24/7 financial market tracking and analysis</li>
+                <li>Customized solutions tailored to different industries and enterprise scales</li>
+                <li>Team of certified financial analysts with international qualifications (CFA, FRM, etc.)</li>
+                <li>Strict confidentiality system to protect client information and data security</li>
+            </ul>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>500+</h4>
+                    <p>Global Clients</p>
+                </div>
+                <div class="stat-card">
+                    <h4>15+</h4>
+                    <p>Years of Experience</p>
+                </div>
+                <div class="stat-card">
+                    <h4>98%</h4>
+                    <p>Client Satisfaction</p>
+                </div>
+                <div class="stat-card">
+                    <h4>24/7</h4>
+                    <p>Market Monitoring</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about">
+        <h2 class="section-title">About WOWARE</h2>
+        <p class="section-desc">Located in London, United Kingdom, WOWARE is a professional financial information consulting company with rich industry experience and professional analyst teams.</p>
+
+        <div class="about-grid">
+            <div class="about-img">
+                <img src="https://santosveraluciabaleeiro724-cmd.github.io/373-3/38.jpg" alt="Company Profile">
+            </div>
+            <div class="about-text">
+                <h3>Our Story & Vision</h3>
+                <p>Since establishment, WOWARE has been committed to delivering accurate financial information, in-depth market research and one-stop consulting services. We adhere to the principles of integrity, professionalism and efficiency, serving enterprises, institutions and individual investors across multiple regions.</p>
+                <br>
+                <p>Our team consists of senior financial experts, data analysts and industry consultants, who keep tracking global financial dynamics and provide targeted suggestions for every client.</p>
+                <br>
+                <h3>Core Values</h3>
+                <p>Integrity First · Professional Service · Client Oriented · Win-Win Cooperation</p>
+            </div>
+        </div>
+
+        <!-- 新增About子内容 -->
+        <div class="sub-content">
+            <h3>Our Team</h3>
+            <p>WOWARE's team is composed of professionals with rich experience in the financial industry:</p>
+            <ul>
+                <li><strong>Senior Management Team:</strong> Former executives from top international financial institutions with over 20 years of industry experience</li>
+                <li><strong>Research Team:</strong> 30+ certified financial analysts (CFA) and risk managers (FRM)</li>
+                <li><strong>Technical Team:</strong> Financial data experts and AI algorithm engineers</li>
+                <li><strong>Client Service Team:</strong> Multilingual professionals providing personalized service</li>
+            </ul>
+
+            <h3 style="margin-top: 2rem;">Company Development Milestones</h3>
+            <ul>
+                <li><strong>2008:</strong> WOWARE was founded in London, focusing on European financial market research</li>
+                <li><strong>2012:</strong> Expanded business to Asia-Pacific region, established partnership with major financial institutions</li>
+                <li><strong>2016:</strong> Launched intelligent financial analysis system, realized data automation processing</li>
+                <li><strong>2020:</strong> Served more than 300 enterprise clients, business covered 20+ countries and regions</li>
+                <li><strong>2023:</strong> Set up branch offices in New York and Singapore, further global layout</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-desc">We offer diversified financial information consulting services to meet different business and investment demands.</p>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Financial Information Analysis</h3>
+                <p>Collect, sort and analyze global financial data, deliver regular analysis reports and trend forecasts.</p>
+            </div>
+            <div class="service-card">
+                <h3>Market Research</h3>
+                <p>Professional industry research, competitor analysis and market potential assessment for financial sectors.</p>
+            </div>
+            <div class="service-card">
+                <h3>Investment Consulting</h3>
+                <p>Provide rational investment suggestions, risk assessment and portfolio optimization plans.</p>
+            </div>
+            <div class="service-card">
+                <h3>Enterprise Financial Consulting</h3>
+                <p>Help enterprises sort out financial structure, optimize capital operation and improve financial management level.</p>
+            </div>
+        </div>
+
+        <!-- 新增Services子内容 -->
+        <div class="sub-content">
+            <h3>Service Details</h3>
+            
+            <h4 style="color: var(--title-color); margin: 1.5rem 0 1rem 0; font-size: 1.2rem;">1. Financial Information Analysis</h4>
+            <div class="service-features">
+                <div class="service-feature">
+                    <span class="icon">●</span>
+                    <p>Real-time global financial market data collection and analysis</p>
+                </div>
+                <div class="service-feature">
+                    <span class="icon">●</span>
+                    <p>Customized financial report generation (daily/weekly/monthly)</p>
+                </div>
+                <div class="service-feature">
+                    <span class="icon">●</span>
+                    <p>Key financial indicator monitoring and early warning</p>
+                </div>
+                <div class="service-feature">
+                    <span class="icon">●</span>
+                    <p>Historical data comparison and trend prediction</p>
+                </div>
+            </div>
+
+            <h4 style="color: var(--title-color); margin: 1.5rem 0 1rem 0; font-size: 1.2rem;">2. Market Research</h4>
+            <div class="service-features">
+                <div class="service-feature">
+                    <span class="icon">●</span>
+                    <p>Industry development trend and policy impact analysis</p>
+                </div>
+                <div class="service-feature">
+                    <span class="icon">●</span>
+                    <p>Competitor business model and market share research</p>
+                </div>
+                <div class="service-feature">
+                    <span class="icon">●</span>
+                    <p>Market demand and consumer behavior analysis</p>
+                </div>
+                <div class="service-feature">
+                    <span class="icon">●</span>
+                    <p>Market entry strategy and risk assessment</p>
+                </div>
+            </div>
+
+            <h4 style="color: var(--title-color); margin: 1.5rem 0 1rem 0; font-size: 1.2rem;">3. Investment Consulting</h4>
+            <div class="service-features">
+                <div class="service-feature">
+                    <span class="icon">●</span>
+                    <p>Personalized investment portfolio design</p>
+                </div>
+                <div class="service-feature">
+                    <span class="icon">●</span>
+                    <p>Investment risk assessment and control suggestions</p>
+                </div>
+                <div class="service-feature">
+                    <span class="icon">●</span>
+                    <p>Asset allocation optimization and adjustment plan</p>
+                </div>
+                <div class="service-feature">
+                    <span class="icon">●</span>
+                    <p>Investment performance evaluation and analysis</p>
+                </div>
+            </div>
+
+            <h4 style="color: var(--title-color); margin: 1.5rem 0 1rem 0; font-size: 1.2rem;">4. Enterprise Financial Consulting</h4>
+            <div class="service-features">
+                <div class="service-feature">
+                    <span class="icon">●</span>
+                    <p>Financial structure optimization and capital operation</p>
+                </div>
+                <div class="service-feature">
+                    <span class="icon">●</span>
+                    <p>Cost control and profit improvement plan</p>
+                </div>
+                <div class="service-feature">
+                    <span class="icon">●</span>
+                    <p>Financial risk management and internal control system construction</p>
+                </div>
+                <div class="service-feature">
+                    <span class="icon">●</span>
+                    <p>Financing plan design and capital market consulting</p>
+                </div>
+            </div>
+
+            <p style="margin-top: 2rem;">We also provide customized service packages according to client needs, combining multiple service modules to meet specific business requirements.</p>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-desc">Feel free to contact us for business cooperation, service consultation and other matters.</p>
+
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <p><strong>Address:</strong> England London 74 Berkeley St</p>
+                <p><strong>Phone:</strong> +44 7671900945</p>
+                <p><strong>Business Hours:</strong> Monday - Friday, 9:00 - 18:00 (GMT)</p>
+                <br>
+                <img src="https://santosveraluciabaleeiro724-cmd.github.io/373-3/39.jpg" alt="Office Location" style="width:100%; border-radius:8px; margin-top:1rem;">
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Submit Message</button>
+                    <div class="success-msg" id="successMsg">Submitted successfully! We will reply to you as soon as possible.</div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 新增Contact子内容 -->
+        <div class="sub-content">
+            <h3>Other Contact Methods</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
+                <div>
+                    <h4 style="color: var(--title-color); font-size: 1.1rem; margin-bottom: 0.8rem;">Email Consultation</h4>
+                    <p>General Inquiry: info@WOWARE-finance.com</p>
+                    <p>Business Cooperation: business@WOWARE-finance.com</p>
+                    <p>Technical Support: support@WOWARE-finance.com</p>
+                </div>
+                <div>
+                    <h4 style="color: var(--title-color); font-size: 1.1rem; margin-bottom: 0.8rem;">Online Consultation</h4>
+                    <p>WhatsApp: +44 7671900946</p>
+                    <p>WeChat: WOWARE_Finance</p>
+                    <p>Skype: WOWARE.Consulting</p>
+                </div>
+                <div>
+                    <h4 style="color: var(--title-color); font-size: 1.1rem; margin-bottom: 0.8rem;">Branch Offices</h4>
+                    <p>New York: 120 Wall St, New York, NY</p>
+                    <p>Singapore: 1 Raffles Pl, Singapore 048616</p>
+                    <p>Hong Kong: 8 Queen's Rd Central, Hong Kong</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem;">Consultation Process</h3>
+            <ol style="margin-left: 1.5rem; margin-bottom: 1.5rem; line-height: 1.8;">
+                <li>Submit your consultation request (via form, email or phone)</li>
+                <li>Our consultant will contact you within 1 working day to confirm details</li>
+                <li>Provide preliminary solution and service quotation</li>
+                <li>Sign service agreement and confirm cooperation details</li>
+                <li>Launch professional service and regular progress feedback</li>
+                <li>Service completion and follow-up optimization suggestions</li>
+            </ol>
+
+            <p>We promise to respond to all consultation requests within 24 working hours and provide professional solutions tailored to your needs.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 WOWARE Financial Information Consulting. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Navigation Switch
+        const navLinks = document.querySelectorAll('.nav-item a');
+        const sections = document.querySelectorAll('section');
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        // Mobile menu toggle
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('show');
+        });
+
+        // Switch Section
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                // Remove active class
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+
+                // Hide mobile menu after click
+                navMenu.classList.remove('show');
+
+                // Show target section
+                const targetId = this.getAttribute('data-target');
+                sections.forEach(sec => {
+                    sec.classList.remove('active');
+                    if(sec.id === targetId) {
+                        sec.classList.add('active');
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                });
+            });
+        });
+
+        // Contact Form Submit
+        const contactForm = document.getElementById('contactForm');
+        const successMsg = document.getElementById('successMsg');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Show success message no matter what content is submitted
+            successMsg.style.display = 'block';
+            // Reset form
+            contactForm.reset();
+            // Hide message after 3s
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
